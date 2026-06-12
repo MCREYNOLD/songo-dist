@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Songho - Partie en cours</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/plateau.css" />
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <header class="navbar">
+    <div class="navbar-gauche">
+      <span class="navbar-logo">🌰SONGHO</span>
+    </div>
+
+    <div class="navbar-droite">
+      <!-- Statut joueur -->
+      <div class="statut-joueur" id="statut-joueur">
+        <span class="point-statut" id="point-statut"></span>
+        <span id="texte-statut">Deconnecte</span>
+        <span class="pseudo-connecte" id="pseudo-navbar"></span>
+      </div>
+
+      <!-- Menu hamburger -->
+      <div class="menu-hamburger" id="menu-hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- Menu deroulant -->
+    <nav class="menu-deroulant cache" id="menu-deroulant">
+      <ul>
+        <li><a href="jeu.html" onclick="fermerMenu()">Nouvelle partie</a></li>
+        <li><a href="regles.html" onclick="fermerMenu()">Regles du jeu</a></li>
+        <li><a href="#" onclick="afficherModalCode(); fermerMenu()">Rejoindre une partie</a></li>
+        <li class="separateur"></li>
+        <li><a href="#" onclick="quitterJeu()" class="lien-quitter">Quitter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ZONE PRINCIPALE -->
+  <main class="jeu-wrapper">
+
+    <!-- ECRAN ACCUEIL PARTIE -->
+    <section class="ecran-accueil" id="ecran-accueil">
+      <h2>Bienvenue, <span id="pseudo-accueil"></span></h2>
+      <p>Choisissez comment jouer :</p>
+      <div class="choix-partie">
+        <div class="carte-choix" onclick="creerPartie()">
+          <div class="carte-icone">+</div>
+          <h3>Creer une partie</h3>
+          <p>Generez un code et invitez un ami</p>
+        </div>
+        <div class="carte-choix" onclick="afficherModalCode()">
+          <div class="carte-icone">&#8594;</div>
+          <h3>Rejoindre une partie</h3>
+          <p>Entrez le code partage par un ami</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECRAN ATTENTE (apres creation) -->
+    <section class="ecran-attente cache" id="ecran-attente">
+      <h2>Partie creee</h2>
+      <p>Partagez ce code a votre adversaire :</p>
+      <div class="code-partie" id="code-affiche">------</div>
+      <p class="attente-msg">En attente de l'adversaire...</p>
+      <div class="loader"></div>
+      <button class="btn-secondaire" onclick="annulerAttente()">Annuler</button>
+    </section>
+
+    <!-- PLATEAU DE JEU -->
+    <section class="ecran-plateau cache" id="ecran-plateau">
+
+      <!-- Titre -->
+      <div class="titre-jeu">
+        <h1>🌰Songho</h1>
+        <p>Jeu de semailles traditionnel Ekang</p>
+      </div>
+
+      <!-- Barre scores -->
+      <div class="barre-scores">
+        <div class="score-bloc" id="bloc-nord">
+          <div class="score-nom" id="nom-nord">Nord</div>
+          <div class="score-nombre" id="score-nord">0</div>
+          <div class="score-label">graines capturees</div>
+        </div>
+
+        <div class="tour-centre">
+          <div class="tour-badge" id="tour-badge">
+            <span>Tour de</span>
+            <strong id="tour-nom">---</strong>
+          </div>
+        </div>
+
+        <div class="score-bloc" id="bloc-sud">
+          <div class="score-nom" id="nom-sud">Sud</div>
+          <div class="score-nombre" id="score-sud">0</div>
+          <div class="score-label">graines capturees</div>
+        </div>
+      </div>
+
+      <!-- Plateau avec greniers -->
+      <div class="plateau-complet">
+
+        <!-- Grenier gauche (joueur Sud) -->
+        <div class="grenier" id="grenier-gauche">
+          <div class="grenier-label">Grenier<br>Sud</div>
+          <div class="grenier-score" id="grenier-sud-score">0</div>
+        </div>
+
+        <!-- Cases du plateau -->
+        <div class="plateau">
+          <div class="plateau-cases">
+
+            <!-- Rangee Nord N1 a N7 -->
+            <div class="rangee rangee-nord" id="rangee-nord">
+              <div class="case-jeu" id="N1" data-index="0" data-camp="nord">
+                <div class="graines-visual" id="visual-N1"></div>
+                <span class="nb-graines" id="graines-N1">5</span>
+                <span class="label-case">N1</span>
+              </div>
+              <div class="case-jeu" id="N2" data-index="1" data-camp="nord">
+                <div class="graines-visual" id="visual-N2"></div>
+                <span class="nb-graines" id="graines-N2">5</span>
+                <span class="label-case">N2</span>
+              </div>
+              <div class="case-jeu" id="N3" data-index="2" data-camp="nord">
+                <div class="graines-visual" id="visual-N3"></div>
+                <span class="nb-graines" id="graines-N3">5</span>
+                <span class="label-case">N3</span>
+              </div>
+              <div class="case-jeu" id="N4" data-index="3" data-camp="nord">
+                <div class="graines-visual" id="visual-N4"></div>
+                <span class="nb-graines" id="graines-N4">5</span>
+                <span class="label-case">N4</span>
+              </div>
+              <div class="case-jeu" id="N5" data-index="4" data-camp="nord">
+                <div class="graines-visual" id="visual-N5"></div>
+                <span class="nb-graines" id="graines-N5">5</span>
+                <span class="label-case">N5</span>
+              </div>
+              <div class="case-jeu" id="N6" data-index="5" data-camp="nord">
+                <div class="graines-visual" id="visual-N6"></div>
+                <span class="nb-graines" id="graines-N6">5</span>
+                <span class="label-case">N6</span>
+              </div>
+              <div class="case-jeu" id="N7" data-index="6" data-camp="nord">
+                <div class="graines-visual" id="visual-N7"></div>
+                <span class="nb-graines" id="graines-N7">5</span>
+                <span class="label-case">N7</span>
+              </div>
+            </div>
+
+            <!-- Message central -->
+            <div class="separateur-plateau">
+              <div class="message-jeu" id="message-jeu">En attente du debut...</div>
+            </div>
+
+            <!-- Rangee Sud S7 a S1 (de gauche a droite) -->
+            <div class="rangee rangee-sud" id="rangee-sud">
+              <div class="case-jeu" id="S7" data-index="6" data-camp="sud">
+                <div class="graines-visual" id="visual-S7"></div>
+                <span class="nb-graines" id="graines-S7">5</span>
+                <span class="label-case">S7</span>
+              </div>
+              <div class="case-jeu" id="S6" data-index="5" data-camp="sud">
+                <div class="graines-visual" id="visual-S6"></div>
+                <span class="nb-graines" id="graines-S6">5</span>
+                <span class="label-case">S6</span>
+              </div>
+              <div class="case-jeu" id="S5" data-index="4" data-camp="sud">
+                <div class="graines-visual" id="visual-S5"></div>
+                <span class="nb-graines" id="graines-S5">5</span>
+                <span class="label-case">S5</span>
+              </div>
+              <div class="case-jeu" id="S4" data-index="3" data-camp="sud">
+                <div class="graines-visual" id="visual-S4"></div>
+                <span class="nb-graines" id="graines-S4">5</span>
+                <span class="label-case">S4</span>
+              </div>
+              <div class="case-jeu" id="S3" data-index="2" data-camp="sud">
+                <div class="graines-visual" id="visual-S3"></div>
+                <span class="nb-graines" id="graines-S3">5</span>
+                <span class="label-case">S3</span>
+              </div>
+              <div class="case-jeu" id="S2" data-index="1" data-camp="sud">
+                <div class="graines-visual" id="visual-S2"></div>
+                <span class="nb-graines" id="graines-S2">5</span>
+                <span class="label-case">S2</span>
+              </div>
+              <div class="case-jeu" id="S1" data-index="0" data-camp="sud">
+                <div class="graines-visual" id="visual-S1"></div>
+                <span class="nb-graines" id="graines-S1">5</span>
+                <span class="label-case">S1</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Grenier droite (joueur Nord) -->
+        <div class="grenier" id="grenier-droite">
+          <div class="grenier-label">Grenier<br>Nord</div>
+          <div class="grenier-score" id="grenier-nord-score">0</div>
+        </div>
+
+      </div>
+
+      <!-- Bas plateau -->
+      <div class="bas-plateau">
+        <button class="btn-nouvelle-partie" onclick="nouvellePartie()">Nouvelle partie</button>
+      </div>
+
+    </section>
+
+
+  </main>
+
+  <!-- MODAL : Rejoindre via code -->
+  <div class="modal-overlay cache" id="modal-code">
+    <div class="modal-boite">
+      <h3>Rejoindre une partie</h3>
+      <p>Entrez le code fourni par votre adversaire :</p>
+      <input type="text" id="input-code" placeholder="Ex: AB34XZ" maxlength="6" />
+      <div class="msg-erreur" id="msg-code"></div>
+      <div class="modal-actions">
+        <button class="btn-principal" onclick="rejoindrePartie()">Rejoindre</button>
+        <button class="btn-secondaire" onclick="fermerModalCode()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL : Fin de partie -->
+  <div class="modal-overlay cache" id="modal-fin">
+    <div class="modal-boite">
+      <h3 id="titre-fin">Fin de la partie</h3>
+      <p id="texte-fin"></p>
+      <div class="modal-actions">
+        <button class="btn-principal" onclick="nouvellePartie()">Nouvelle partie</button>
+        <button class="btn-secondaire" onclick="quitterJeu()">Quitter</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ajax.js"></script>
+  <script src="js/songo.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

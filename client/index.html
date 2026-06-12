@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Songo - Connexion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="auth-wrapper">
+
+    <div class="auth-header">
+      <h1 class="auth-logo">🌰SONGHO</h1>
+      <p class="auth-subtitle">Jeu de semailles traditionnel Africain</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" id="tab-connexion" onclick="afficherOnglet('connexion')">Connexion</button>
+      <button class="tab-btn" id="tab-inscription" onclick="afficherOnglet('inscription')">Creer un compte</button>
+    </div>
+
+    <!-- Formulaire Connexion -->
+    <div class="auth-form" id="form-connexion">
+      <div class="champ">
+        <label for="login-pseudo">Pseudo</label>
+        <input type="text" id="login-pseudo" placeholder="Votre pseudo" autocomplete="off" />
+      </div>
+      <div class="champ">
+        <label for="login-mdp">Mot de passe</label>
+        <input type="password" id="login-mdp" placeholder="Votre mot de passe" />
+      </div>
+      <div class="msg-erreur" id="msg-connexion"></div>
+      <button class="btn-principal" onclick="seConnecter()">Se connecter</button>
+    </div>
+
+    <!-- Formulaire Inscription -->
+    <div class="auth-form cache" id="form-inscription">
+      <div class="champ">
+        <label for="reg-pseudo">Pseudo</label>
+        <input type="text" id="reg-pseudo" placeholder="Choisissez un pseudo" autocomplete="off" />
+      </div>
+      <div class="champ">
+        <label for="reg-mdp">Mot de passe</label>
+        <input type="password" id="reg-mdp" placeholder="Choisissez un mot de passe" />
+      </div>
+      <div class="champ">
+        <label for="reg-mdp2">Confirmer le mot de passe</label>
+        <input type="password" id="reg-mdp2" placeholder="Repetez le mot de passe" />
+      </div>
+      <div class="msg-erreur" id="msg-inscription"></div>
+      <button class="btn-principal" onclick="sInscrire()">Creer le compte</button>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

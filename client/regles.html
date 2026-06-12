@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Songho - Regles du jeu</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <header class="navbar">
+    <div class="navbar-gauche">
+      <a href="jeu.html" class="navbar-logo">SONGHO</a>
+    </div>
+
+    <div class="navbar-droite">
+      <div class="statut-joueur" id="statut-joueur">
+        <span class="point-statut" id="point-statut"></span>
+        <span id="texte-statut">Deconnecte</span>
+        <span class="pseudo-connecte" id="pseudo-navbar"></span>
+      </div>
+
+      <div class="menu-hamburger" id="menu-hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <nav class="menu-deroulant cache" id="menu-deroulant">
+      <ul>
+        <li><a href="jeu.html" onclick="fermerMenu()">Retour au jeu</a></li>
+        <li><a href="regles.html" onclick="fermerMenu()">Regles du jeu</a></li>
+        <li class="separateur"></li>
+        <li><a href="#" onclick="quitterJeu()" class="lien-quitter">Quitter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENU DES REGLES -->
+  <main class="regles-wrapper">
+
+    <div class="regles-entete">
+      <h1>Regles du Songho</h1>
+      <p class="regles-source">D'apres le livre de Serge MBARGA OWONA — "Le jeu de Songo"</p>
+    </div>
+
+    <div class="regles-contenu">
+
+      <section class="regle-section">
+        <h2>Presentation</h2>
+        <p>
+          Le Songo est un jeu de semailles pratique originellement par les Ekang (communaute qui regroupe
+          les Eton, les Beti, les Bulu, les Ewondo...) du Cameroun, du Gabon et de Guinee equatoriale.
+          Il est similaire a l'Awale mais possede ses propres regles. Il se joue a deux joueurs.
+        </p>
+      </section>
+
+      <section class="regle-section">
+        <h2>Mise en place</h2>
+        <p>
+          Le plateau est divise en deux territoires : le camp Nord et le camp Sud.
+          Chaque camp est constitue d'une rangee de 7 cases (N1 a N7 pour le Nord, S1 a S7 pour le Sud).
+          Chaque case contient <strong>5 graines</strong> en debut de partie, soit 70 graines au total.
+          Les joueurs jouent de facon alternee. Celui qui commence est determine par tirage au sort.
+        </p>
+        <div class="schema-plateau">
+          <div class="schema-rangee">
+            <span>NORD :</span>
+            <span class="schema-case">N1</span>
+            <span class="schema-case">N2</span>
+            <span class="schema-case">N3</span>
+            <span class="schema-case">N4</span>
+            <span class="schema-case">N5</span>
+            <span class="schema-case">N6</span>
+            <span class="schema-case">N7</span>
+          </div>
+          <div class="schema-rangee">
+            <span>SUD &nbsp;:</span>
+            <span class="schema-case">S7</span>
+            <span class="schema-case">S6</span>
+            <span class="schema-case">S5</span>
+            <span class="schema-case">S4</span>
+            <span class="schema-case">S3</span>
+            <span class="schema-case">S2</span>
+            <span class="schema-case">S1</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="regle-section">
+        <h2>Mecanique de base</h2>
+        <p>
+          A son tour, un joueur ramasse toutes les graines d'une case de son propre territoire,
+          puis les depose une a une dans les cases suivantes en decrivant une boucle :
+        </p>
+        <ul class="regles-liste">
+          <li>De droite vers la gauche dans son propre camp.</li>
+          <li>Puis de gauche vers la droite dans le camp adverse.</li>
+          <li>La distribution continue jusqu'a epuisement des graines.</li>
+        </ul>
+        <p>
+          Si la case choisie contient <strong>plus de 13 graines</strong>, le joueur effectue un tour complet
+          sans remplir la case de depart, puis continue la distribution exclusivement dans le camp adverse
+          depuis la gauche jusqu'a epuisement.
+        </p>
+      </section>
+
+      <section class="regle-section">
+        <h2>Les recoltes (prises)</h2>
+        <p>
+          Les prises s'effectuent <strong>uniquement dans le territoire adverse</strong>,
+          dans toutes les cases sauf la case N1 (ou S1 selon le camp) — la case la plus a gauche de l'adversaire.
+        </p>
+        <ul class="regles-liste">
+          <li>
+            Il y a prise lorsque la derniere graine tombe dans une case adverse contenant entre 1 et 3 graines.
+            En comptant cette derniere graine, on recolte donc entre 2 et 4 graines.
+          </li>
+          <li>
+            On recolte egalement toutes les graines des cases directement precedentes si elles contiennent
+            entre 2 et 4 graines dans le camp adverse : c'est la <strong>prise en chaine</strong>.
+          </li>
+          <li>
+            Exception : si la distribution se termine dans la premiere case adverse apres au moins 1 tour complet
+            (14, 21, 28 graines...), on recolte uniquement la derniere graine distribuee.
+          </li>
+          <li>
+            La prise de 2 a 4 graines ne s'applique pas directement dans la premiere case adverse.
+            Cependant, si cette case est incluse dans une prise en chaine, ses graines peuvent etre recoltees.
+          </li>
+        </ul>
+      </section>
+
+      <section class="regle-section">
+        <h2>La solidarite</h2>
+        <p>
+          Lorsque toutes les cases de l'adversaire sont vides, le joueur actif <strong>doit</strong> jouer
+          un coup qui distribue au moins 7 graines dans le territoire adverse.
+        </p>
+        <ul class="regles-liste">
+          <li>
+            S'il ne peut pas distribuer 7 graines, il doit jouer le coup qui transmet
+            le maximum de graines possible a l'adversaire.
+          </li>
+          <li>
+            Si aucun coup ne permet d'atteindre le camp adverse, la partie s'arrete.
+            Les graines restantes reviennent au proprietaire du camp ou elles se trouvent.
+          </li>
+        </ul>
+      </section>
+
+      <section class="regle-section">
+        <h2>Les interdits</h2>
+        <ul class="regles-liste">
+          <li>
+            <strong>Interdit 1 :</strong> Il est interdit de semer 1 ou 2 graines chez l'adversaire
+            en jouant depuis sa case 7. Si ce coup est force (par la solidarite), ces graines
+            reviennent a l'adversaire.
+          </li>
+          <li>
+            <strong>Interdit 2 :</strong> Il est interdit de vider completement le camp adverse.
+            Si un tel coup est joue, aucune prise n'est effectuee.
+          </li>
+        </ul>
+
+        <div class="schema-plateau">
+          <div class="schema-rangee schema-legende">
+            <span>NORD :</span>
+            <span class="schema-case interdit">N1*</span>
+            <span class="schema-case">N2</span>
+            <span class="schema-case">N3</span>
+            <span class="schema-case">N4</span>
+            <span class="schema-case">N5</span>
+            <span class="schema-case">N6</span>
+            <span class="schema-case interdit">N7*</span>
+          </div>
+          <div class="schema-rangee schema-legende">
+            <span>SUD &nbsp;:</span>
+            <span class="schema-case interdit">S7*</span>
+            <span class="schema-case">S6</span>
+            <span class="schema-case">S5</span>
+            <span class="schema-case">S4</span>
+            <span class="schema-case">S3</span>
+            <span class="schema-case">S2</span>
+            <span class="schema-case interdit">S1*</span>
+          </div>
+          <p class="schema-note">* Cases soumises aux restrictions de prise ou de semailles</p>
+        </div>
+      </section>
+
+      <section class="regle-section">
+        <h2>Fin de la partie</h2>
+        <p>La partie s'arrete dans l'un des cas suivants :</p>
+        <ul class="regles-liste">
+          <li>La regle de solidarite est impossible a appliquer.</li>
+          <li>Il reste moins de 10 graines sur l'ensemble du plateau.</li>
+          <li>Un joueur a accumule au moins 40 graines.</li>
+        </ul>
+        <p>
+          Chaque joueur recupere les graines de son propre camp a la fin.
+          Le <strong>vainqueur</strong> est celui qui totalise au moins 40 graines sur les 70.
+          Si aucun joueur n'atteint 40 graines, la partie est <strong>nulle</strong>.
+        </p>
+      </section>
+
+    </div>
+
+    <div class="regles-footer">
+      <a href="jeu.html" class="btn-principal">Retour au jeu</a>
+    </div>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
